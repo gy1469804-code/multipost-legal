@@ -32,9 +32,9 @@
     <button class="ghost" onclick="copyCode()">复制授权码</button>
   </div>
   <div class="row muted">
-    本地工具地址：<code id="local">http://localhost:8000/oauth/callback</code><br />
+    本地工具地址：<code id="local">http://localhost:8765/oauth/callback</code><br />
     端口不对？改成你实际启动的端口：
-    <input type="text" id="port" value="8000" />
+    <input type="text" id="port" value="8765" />
     <button class="ghost" style="margin-top:6px" onclick="savePort()">保存并重跳</button>
     <br /><span style="font-size:12px">没启动本地工具的话会打不开，先去启动再点上面的按钮。</span>
   </div>
@@ -45,8 +45,8 @@
   function getPort() {
     var p = qs.get('port');
     if (!p) { try { p = localStorage.getItem('mp_local_port'); } catch (e) {} }
-    if (!p) p = '8000';
-    return String(p).replace(/\D/g, '') || '8000';
+    if (!p) p = '8765';
+    return String(p).replace(/\D/g, '') || '8765';
   }
   var PORT = getPort();
   document.getElementById('port').value = PORT;
@@ -70,7 +70,7 @@
   function go() { location.href = build(); }
 
   function savePort() {
-    PORT = document.getElementById('port').value.replace(/\D/g, '') || '8000';
+    PORT = document.getElementById('port').value.replace(/\D/g, '') || '8765';
     try { localStorage.setItem('mp_local_port', PORT); } catch (e) {}
     render();
     go();
